@@ -1,0 +1,21 @@
+{
+  "required" : [ "channelId", "message" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "channelId" : {
+      "title" : "Slack Channel ID",
+      "description" : "C0B498U0WQ2",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "message" : {
+      "title" : "Slack Message",
+      "description" : "Plain text or mrkdwn message to be sent to a user.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

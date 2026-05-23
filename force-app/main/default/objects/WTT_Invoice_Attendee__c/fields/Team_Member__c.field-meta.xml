@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Team_Member__c</fullName>
+    <description>Master-Detail relationship to the team member who attended the meeting.</description>
+    <inlineHelpText>Select the team member who attended this meeting. This links attendance to their profile and hourly rate.</inlineHelpText>
+    <label>Team Member</label>
+    <referenceTo>WTT_Team_Member__c</referenceTo>
+    <relationshipLabel>Invoice Attendees</relationshipLabel>
+    <relationshipName>Invoice_Attendees</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

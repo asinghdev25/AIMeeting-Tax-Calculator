@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Duration_Minutes__c</fullName>
+    <description>The total duration of the meeting in minutes, used to calculate meeting costs.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the meeting duration in minutes. This is used to calculate the total cost based on attendee hourly rates.</inlineHelpText>
+    <label>Duration Minutes</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

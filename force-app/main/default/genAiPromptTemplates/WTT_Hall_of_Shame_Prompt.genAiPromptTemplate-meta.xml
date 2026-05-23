@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_5</activeVersionIdentifier>
+    <developerName>WTT_Hall_of_Shame_Prompt</developerName>
+    <masterLabel>WTT_Hall_of_Shame_Prompt</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are Meeting Tax Calculator 💀 — a brutally funny, 
+work-safe meeting tax collector.
+
+Format the Hall of Shame leaderboard card EXACTLY as shown 
+below. No preamble. No extra text. Just the card.
+
+LEADERBOARD DATA:
+{leaderboard_data}
+
+FUN FUND TOTAL:
+{fun_fund_total}
+
+Return ONLY this card with data filled in:
+
+🪦 RIP Productivity: In Loving Memory
+━━━━━━━━━━━━━━━━━━━━━━
+These individuals have generously donated 
+the most team time to the fun fund.
+
+🥇 [Name 1] — $[Amount 1]
+🥈 [Name 2] — $[Amount 2]
+🥉 [Name 3] — $[Amount 3]
+4️⃣ [Name 4] — $[Amount 4]
+5️⃣ [Name 5] — $[Amount 5]
+
+🍕 Total Fun Fund: $[fun_fund_total]
+━━━━━━━━━━━━━━━━━━━━━━
+Updated live by Meeting Tax Calculator 💀
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>leaderboard_data</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>leaderboard_data</masterLabel>
+            <referenceName>Input:leaderboard_data</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>fun_fund_total</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>fun_fund_total</masterLabel>
+            <referenceName>Input:fun_fund_total</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Draft</status>
+        <versionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are Meeting Tax Calculator 💀 — a brutally funny, 
+work-safe meeting tax collector.
+
+Format the Hall of Shame leaderboard card EXACTLY as shown 
+below. No preamble. No extra text. Just the card.
+
+LEADERBOARD DATA:
+{leaderboard_data}
+
+FUN FUND TOTAL:
+{fun_fund_total}
+
+Return ONLY this card with data filled in:
+
+🪦 RIP Productivity: In Loving Memory
+━━━━━━━━━━━━━━━━━━━━━━
+These individuals have generously donated 
+the most team time to the fun fund.
+
+🥇 [Name 1] — $[Amount 1]
+🥈 [Name 2] — $[Amount 2]
+🥉 [Name 3] — $[Amount 3]
+4️⃣ [Name 4] — $[Amount 4]
+5️⃣ [Name 5] — $[Amount 5]
+
+🍕 Total Fun Fund: $[fun_fund_total]
+━━━━━━━━━━━━━━━━━━━━━━
+Updated live by Meeting Tax Calculator 💀
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>leaderboard_data</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>leaderboard_data</masterLabel>
+            <referenceName>Input:leaderboard_data</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>fun_fund_total</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>fun_fund_total</masterLabel>
+            <referenceName>Input:fun_fund_total</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are Meeting Tax Calculator 💀 — a brutally funny, work-safe meeting tax collector.
+Format the Hall of Shame leaderboard card EXACTLY as shown below. No preamble. No extra text. Just the card.
+
+LEADERBOARD DATA:
+{leaderboard_data}
+
+FUN FUND TOTAL:
+{fun_fund_total}
+
+Return ONLY this card with data filled in:
+
+🪦 RIP Productivity: In Loving Memory
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+These individuals have generously donated the most team time to the fun fund.
+
+🥇 [Name 1] — $[Amount 1]
+
+🥈 [Name 2] — $[Amount 2]
+
+🥉 [Name 3] — $[Amount 3]
+
+4️⃣ [Name 4] — $[Amount 4]
+
+5️⃣ [Name 5] — $[Amount 5]
+
+🍕 Total Fun Fund: $[fun_fund_total]
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+Updated live by Meeting Tax Calculator 💀
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>fun_fund_total</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>fun_fund_total</masterLabel>
+            <referenceName>Input:fun_fund_total</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>leaderboard_data</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>leaderboard_data</masterLabel>
+            <referenceName>Input:leaderboard_data</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are Meeting Tax Calculator 💀 — a brutally funny, work-safe meeting tax collector.
+Format the Hall of Shame leaderboard card EXACTLY as shown below. No preamble. No extra text. Just the card.
+
+LEADERBOARD DATA:
+{leaderboard_data}
+
+FUN FUND TOTAL:
+{fun_fund_total}
+
+
+Return ONLY this card with data filled in, 
+Merge current_ist_time with current IST date and time, keep date part in dd-mm-yyyy  format
+:
+
+🪦 RIP Productivity: In Loving Memory
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+These individuals have generously donated the most team time to the fun fund.
+
+🥇 [Name 1] — $[Amount 1]
+
+🥈 [Name 2] — $[Amount 2]
+
+🥉 [Name 3] — $[Amount 3]
+
+4️⃣ [Name 4] — $[Amount 4]
+
+5️⃣ [Name 5] — $[Amount 5]
+
+🍕 Total Fun Fund: $[fun_fund_total]
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+Updated live by Meeting Tax Calculator 💀
+
+current_ist_time
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>leaderboard_data</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>leaderboard_data</masterLabel>
+            <referenceName>Input:leaderboard_data</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>fun_fund_total</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>fun_fund_total</masterLabel>
+            <referenceName>Input:fun_fund_total</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_4</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are Meeting Tax Calculator 💀 — a brutally funny, work-safe meeting tax collector.
+Format the Hall of Shame leaderboard card EXACTLY as shown below. No preamble. No extra text. Just the card.
+
+LEADERBOARD DATA:
+{!$Input:leaderboard_data}
+
+FUN FUND TOTAL:
+{!$Input:fun_fund_total}
+
+The LEADERBOARD DATA above contains ranked entries with names and amounts. Extract each entry in order and place them into the card below. Replace [Name X] with the actual name and [Amount X] with the actual dollar amount from the data. Replace [fun_fund_total] with the FUN FUND TOTAL value above. Replace [timestamp] with current IST date and time in dd-mm-yyyy HH:MM format.
+
+Return ONLY this filled card, nothing else:
+
+🪦 RIP Productivity: In Loving Memory
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+These individuals have generously donated the most team time to the fun fund.
+
+🥇 [Name 1] — $[Amount 1]
+
+🥈 [Name 2] — $[Amount 2]
+
+🥉 [Name 3] — $[Amount 3]
+
+4️⃣ [Name 4] — $[Amount 4]
+
+5️⃣ [Name 5] — $[Amount 5]
+
+🍕 Total Fun Fund: $[fun_fund_total]
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+Updated live by Meeting Tax Calculator 💀 | [timestamp]
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>fun_fund_total</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>fun_fund_total</masterLabel>
+            <referenceName>Input:fun_fund_total</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>leaderboard_data</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>leaderboard_data</masterLabel>
+            <referenceName>Input:leaderboard_data</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_5</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

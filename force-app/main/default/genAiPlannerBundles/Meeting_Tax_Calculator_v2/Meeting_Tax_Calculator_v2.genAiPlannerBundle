@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>The agentforce agent which calculates the tax for a specific meeting on the basis of different parameters. Updates relevant objects and is surfaced on Slack</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16j0c04e6fe34e0</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>TheTaxCalculator_16j54faf7845b2e</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>TheTaxCalculator_16j54faf7845b2e</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Collects meeting details from the user, calculates the true 
+cost of the meeting, roasts the host, and posts the invoice 
+to #rip-productivity. Updates the Hall of Shame in the same 
+transaction.</description>
+        <developerName>TheTaxCalculator_16j54faf7845b2e</developerName>
+        <genAiPluginInstructions>
+            <description>Collect meeting name, duration in minutes, host name,outcome  and 
+attendee names before proceeding. Ask for
+recurring status once — do not pester. If attendee not found 
+in records default to Mid level.</description>
+            <developerName>instructions_0_1779029455901</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779029455901</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>When the user provides an outcome, map it to exactly one of these values:
+- nodecision — if they say &quot;no decision&quot;, &quot;went nowhere&quot;, &quot;nothing decided&quot;, &quot;waste&quot;, &quot;pointless&quot;
+- cancelled — if they say &quot;cancelled&quot;, &quot;called off&quot;, &quot;didn&apos;t happen&quot;, &quot;no show&quot;
+- productive — if they say &quot;productive&quot;, &quot;useful&quot;, &quot;good meeting&quot;, &quot;got things done&quot;
+- circled_back — if they say &quot;circled back&quot;, &quot;need to revisit&quot;, &quot;deferred&quot;, &quot;punted&quot;, &quot;no conclusion but follow up planned&quot;
+
+If the user gives no outcome at all, default to nodecision.
+Always pass the mapped value to the Tax Meeting action, never the user&apos;s raw words.</description>
+            <developerName>instructions_0_1779448769626</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779448769626</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>First call Tax Meeting action. Second construct meeting_context, 
+cost_context, invoice_context and signals strings and call 
+Generate Verdict Card action. Third post card_text to 
+#rip-productivity slack channel. Finally confirm to user in DM with cost 
+and fun fund total.</description>
+            <developerName>instructions_0_1779456034090</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779456034090</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>After posting invoice card to #rip-productivity:
+
+First construct leaderboard_data string from top_hosts 
+collection in this format:
+&quot;1. [Name] $[Total_Fund_Contribution__c], 
+2. [Name] $[Total_Fund_Contribution__c], 
+3. [Name] $[Total_Fund_Contribution__c],
+4. [Name] $[Total_Fund_Contribution__c],
+5. [Name] $[Total_Fund_Contribution__c]&quot;
+
+Then call Generate Hall of Shame Card with 
+leaderboard_data and fun_fund_total.</description>
+            <developerName>instructions_0_1779508884915</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779508884915</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Then call Update Hall of Shame Canvas with 
+canvas content from Generate Hall of Shame Card output.
+
+Pass the exact raw output of Generate Hall of Shame Card 
+to Update Hall of Shame Canvas without any reformatting 
+or modification.</description>
+            <developerName>instructions_0_1779514849273</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779514849273</masterLabel>
+            <sortOrder>4</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>WTT_Tax_Meeting_Flow_179g5000000kQif</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Generate_Verdict_Card_179g5000000kQif</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>SendMessageToSlackChannel_179g5000000kQif</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>UpdateSlackCanvas_179g5000000kQif</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>WTT_Hall_of_Shame_Prompt_179g5000000kQif</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>UpdateSlackCanvas_179g5000000kQif</fullName>
+            <description>Append markdown content to a Slack canvas document.
+Always append new content and never duplicate content that was added in earlier prompts.
+If no canvas ID is provided or it is ambiguous in the session context, confirm which canvas ID the user intends to update.
+Upon successful completion, provide the user a friendly confirmation with a link to the canvas (in markdown).</description>
+            <developerName>UpdateSlackCanvas_179g5000000kQif</developerName>
+            <invocationTarget>slackAgentUpdateCanvas</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>UpdateSlackCanvas</localDeveloperName>
+            <masterLabel>Update a Slack Canvas</masterLabel>
+            <progressIndicatorMessage>Updating Slack canvas...</progressIndicatorMessage>
+            <source>Slack__UpdateSlackCanvas</source>
+        </localActions>
+        <localActions>
+            <fullName>WTT_Hall_of_Shame_Prompt_179g5000000kQif</fullName>
+            <description>Generates formatted Hall of Shame leaderboard card. Call this after Tax Meeting action with leaderboard_data constructed from top_hosts and fun_fund_total</description>
+            <developerName>WTT_Hall_of_Shame_Prompt_179g5000000kQif</developerName>
+            <invocationTarget>WTT_Hall_of_Shame_Prompt</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>WTT_Hall_of_Shame_Prompt</localDeveloperName>
+            <masterLabel>Generate Hall of Shame Card</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>Generate_Verdict_Card_179g5000000kQif</fullName>
+            <description>Generates AI verdict, classification and formatted Slack card. Call this after Tax Meeting action.</description>
+            <developerName>Generate_Verdict_Card_179g5000000kQif</developerName>
+            <invocationTarget>WTT_Verdict_Prompt</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>Generate_Verdict_Card</localDeveloperName>
+            <masterLabel>Generate Verdict Card</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>WTT_Tax_Meeting_Flow_179g5000000kQif</fullName>
+            <description>Calculates meeting cost, creates invoice, updates fun fund. Call this when user wants to tax a meeting.</description>
+            <developerName>WTT_Tax_Meeting_Flow_179g5000000kQif</developerName>
+            <invocationTarget>WTT_Tax_Meeting_Flow</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>WTT_Tax_Meeting_Flow</localDeveloperName>
+            <masterLabel>WTT_Tax_Meeting_Flow</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>SendMessageToSlackChannel_179g5000000kQif</fullName>
+            <description>Sends a message to a public or private Slack Channel.
+Messages may be in plaintext or Markdown format.
+This action is intended for group communication, announcements, or notifications within channels.
+This action should not be used to send direct messages to individuals.
+Upon successful completion, provide the user a friendly confirmation with a link to the message (in markdown).</description>
+            <developerName>SendMessageToSlackChannel_179g5000000kQif</developerName>
+            <invocationTarget>slackAgentDynamic__SendMessageToSlackChannel</invocationTarget>
+            <invocationTargetType>slack</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>SendMessageToSlackChannel</localDeveloperName>
+            <masterLabel>Send Message to a Slack Channel</masterLabel>
+            <progressIndicatorMessage>Sending message...</progressIndicatorMessage>
+            <source>Slack__SendMessageToSlackChannel</source>
+        </localActions>
+        <localDeveloperName>TheTaxCalculator</localDeveloperName>
+        <masterLabel>Tax a Meeting</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>This sub-agent handles all requests where a user wants to 
+log, tax, invoice, or charge a meeting. It collects meeting 
+name, duration, host, attendees, and optional signals. It 
+calls the meeting tax flow, formats the invoice card and 
+Hall of Shame card, posts both to #rip-productivity, and 
+confirms back to the user in DM. It does not handle fun 
+fund balance queries.</scope>
+    </localTopics>
+    <masterLabel>Meeting Tax Calculator</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16j0c04e6fe34e0</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16j0c04e6fe34e0</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>

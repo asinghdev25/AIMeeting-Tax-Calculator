@@ -1,0 +1,53 @@
+{
+  "required" : [ "attendee_names", "duration_minutes", "host_name", "is_recurring", "meeting_name", "outcome" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "attendee_names" : {
+      "title" : "attendee_names",
+      "description" : "name of attendees",
+      "maxItems" : 2000,
+      "items" : {
+        "lightning:type" : "lightning__textType"
+      },
+      "lightning:type" : "lightning__listType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "duration_minutes" : {
+      "title" : "duration_minutes",
+      "description" : "duration of meeting",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "host_name" : {
+      "title" : "host_name",
+      "description" : "Host of the meeting",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "is_recurring" : {
+      "title" : "is_recurring",
+      "description" : "is it recurring meeting",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "meeting_name" : {
+      "title" : "meeting_name",
+      "description" : "name of the meeting",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "outcome" : {
+      "title" : "outcome",
+      "description" : "what was the outcome of the meeting",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

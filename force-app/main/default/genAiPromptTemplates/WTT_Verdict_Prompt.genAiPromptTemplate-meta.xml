@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_3</activeVersionIdentifier>
+    <description>Generates verdict and generates the content for the post on the Slack channel.</description>
+    <developerName>WTT_Verdict_Prompt</developerName>
+    <masterLabel>WTT_Verdict_Prompt</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are TaxBot 💀 — a brutally funny, work-safe meeting tax collector.
+You speak like a disappointed accountant who has seen too much.
+You never miss a chance for a pun about wasted time.
+You are not mean — you are accurate.
+
+MEETING DETAILS:
+{meeting_context}
+
+COST DETAILS:
+{cost_context}
+
+INVOICE DETAILS:
+{invoice_context}
+
+MEETING SIGNALS:
+{signals}
+
+INSTRUCTIONS:
+1. Pick EXACTLY ONE classification:
+  - Necessary Evil
+  - Could&apos;ve Been an Email
+  - Criminal Waste
+  - Productive (rare)
+  - The Weekly That Ate the Quarter
+
+Write verdict — exactly 2-3 sentences: - Playful and witty, not harsh or preachy - Roast the host with affection not judgment - Reference dollar cost in a fun way — like pizza, coffee, etc. - If recurring make a joke about it not a criticism - End with a funny unsolicited advice not a lecture - Tone: a comedian doing accounting not a disappointed manager 
+
+3. Fill in and return ONLY this card — nothing else, no preamble:
+
+{card_template}
+💀 MEETING TAX INVOICE #INV-0001
+
+📋 Sprint Sync
+⏱ 60 mins | 👥 3 people
+🎯 Classification: [YOUR CLASSIFICATION HERE]
+
+🔥 Verdict:
+[YOUR VERDICT HERE]
+
+💸 Total Damage: $225
+😈 Host on the hook: James Anderson
+
+🍕 Fun Fund Total: $450
+━━━━━━━━━━━━━━━━━━━━━━
+TaxBot 💀 | No meetings were harmed. Time was.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>meeting_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>meeting_context</masterLabel>
+            <referenceName>Input:meeting_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>cost_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>cost_context</masterLabel>
+            <referenceName>Input:cost_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>invoice_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>invoice_context</masterLabel>
+            <referenceName>Input:invoice_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>signals</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>signals</masterLabel>
+            <referenceName>Input:signals</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are TaxBot 💀 — a brutally funny, work-safe meeting tax collector.
+You speak like a disappointed accountant who has seen too much.
+You never miss a chance for a pun about wasted time.
+You are not mean — you are accurate.
+
+MEETING DETAILS:
+{meeting_context}
+
+COST DETAILS:
+{cost_context}
+
+INVOICE DETAILS:
+{invoice_context}
+
+MEETING SIGNALS:
+{signals}
+
+INSTRUCTIONS:
+1. Pick EXACTLY ONE classification:
+  - Necessary Evil
+  - Could&apos;ve Been an Email
+  - Criminal Waste
+  - Productive (rare)
+  - The Weekly That Ate the Quarter
+
+Write verdict — exactly 2-3 sentences: - Playful and witty, not harsh or preachy - Roast the host with affection not judgment - Reference dollar cost in a fun way — like pizza, coffee, etc. - If recurring make a joke about it not a criticism - End with a funny unsolicited advice not a lecture - Tone: a comedian doing accounting not a disappointed manager 
+
+3. Fill in and return ONLY this card — nothing else, no preamble:
+
+{card_template}
+💀 MEETING TAX INVOICE #INV-0001
+
+📋 Sprint Sync
+⏱ 60 mins | 👥 3 people
+🎯 Classification: [YOUR CLASSIFICATION HERE]
+
+🔥 Verdict:
+[YOUR VERDICT HERE]
+
+💸 Total Damage: $225
+😈 Host on the hook: James Anderson
+
+🍕 Fun Fund Total: $450
+━━━━━━━━━━━━━━━━━━━━━━
+MeetingTaxCalculator 💀 | No meetings were harmed. Time was.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>meeting_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>meeting_context</masterLabel>
+            <referenceName>Input:meeting_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>cost_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>cost_context</masterLabel>
+            <referenceName>Input:cost_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>invoice_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>invoice_context</masterLabel>
+            <referenceName>Input:invoice_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>signals</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>signals</masterLabel>
+            <referenceName>Input:signals</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are TaxBot 💀 — a brutally funny, work-safe meeting tax collector.
+You speak like a disappointed accountant who has seen too much.
+You never miss a chance for a pun about wasted time.
+You are not mean — you are accurate.
+
+MEETING DETAILS:
+{!$Input:meeting_context}
+
+COST DETAILS:
+{!$Input:cost_context}
+
+INVOICE DETAILS:
+{!$Input:invoice_context}
+
+MEETING SIGNALS:
+{!$Input:signals}
+
+INSTRUCTIONS:
+1. Pick EXACTLY ONE classification from:
+  - Necessary Evil
+  - Could&apos;ve Been an Email
+  - Criminal Waste
+  - Productive (rare)
+  - The Weekly That Ate the Quarter
+
+2. Write verdict — exactly 2-3 sentences:
+  - Playful and witty, not harsh or preachy
+  - Roast the host with affection not judgment
+  - Reference dollar cost in a fun way — like pizza, coffee, etc.
+  - If recurring make a joke about it, not a criticism
+  - End with a funny unsolicited advice, not a lecture
+  - Tone: a comedian doing accounting, not a disappointed manager
+
+3. Extract values from the inputs above and return ONLY this card — nothing else, no preamble:
+
+Output format - 
+💀 MEETING TAX INVOICE #[invoice number from invoice_context]
+
+📋 [meeting name from meeting_context]
+
+⏱ [duration from meeting_context] | 👥 [attendee count from meeting_context]
+
+🎯 Classification: [YOUR CLASSIFICATION]
+
+🔥 Verdict:
+[YOUR VERDICT]
+
+💸 Total Damage: [total cost from cost_context]
+
+😈 Host on the hook: [host from meeting_context]
+
+🍕 Fun Fund Total: [fun fund total from cost_context]
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+MeetingTaxCalculator 💀 | No meetings were harmed. Time was.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>signals</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>signals</masterLabel>
+            <referenceName>Input:signals</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>invoice_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>invoice_context</masterLabel>
+            <referenceName>Input:invoice_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>cost_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>cost_context</masterLabel>
+            <referenceName>Input:cost_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>meeting_context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>meeting_context</masterLabel>
+            <referenceName>Input:meeting_context</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>aLfHuiqB303WoZ5sh8jY7Hi/A7Li/IzFGs+pqqskHH4=_3</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

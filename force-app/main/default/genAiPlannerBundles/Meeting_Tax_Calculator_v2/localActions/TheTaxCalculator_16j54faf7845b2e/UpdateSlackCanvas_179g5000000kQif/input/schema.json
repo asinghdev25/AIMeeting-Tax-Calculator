@@ -1,0 +1,21 @@
+{
+  "required" : [ "canvasId", "content" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "canvasId" : {
+      "title" : "Slack Canvas ID",
+      "description" : "F0B5GPN75J9",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "content" : {
+      "title" : "Content",
+      "description" : "Markdown representation of canvas content.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

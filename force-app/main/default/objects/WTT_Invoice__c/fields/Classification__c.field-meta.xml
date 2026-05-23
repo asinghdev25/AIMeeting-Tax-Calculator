@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Classification__c</fullName>
+    <description>Classification category for the meeting based on its effectiveness and value.</description>
+    <inlineHelpText>Select the classification that best describes this meeting&apos;s value and effectiveness.</inlineHelpText>
+    <label>Classification</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Productive</fullName>
+                <default>false</default>
+                <label>Productive</label>
+            </value>
+            <value>
+                <fullName>Informational</fullName>
+                <default>false</default>
+                <label>Informational</label>
+            </value>
+            <value>
+                <fullName>Wasteful</fullName>
+                <default>false</default>
+                <label>Wasteful</label>
+            </value>
+            <value>
+                <fullName>Could Have Been Email</fullName>
+                <default>false</default>
+                <label>Could Have Been Email</label>
+            </value>
+            <value>
+                <fullName>Essential</fullName>
+                <default>false</default>
+                <label>Essential</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

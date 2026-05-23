@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hourly_Rate__c</fullName>
+    <description>The hourly cost rate for this team member, used to calculate individual meeting costs based on attendance duration.</description>
+    <inlineHelpText>Enter the hourly rate in USD for this team member. This will be used to calculate their cost contribution to meetings.</inlineHelpText>
+    <label>Hourly Rate</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

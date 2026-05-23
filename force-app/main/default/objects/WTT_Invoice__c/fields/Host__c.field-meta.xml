@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Host__c</fullName>
+    <description>The team member who hosted or organized the meeting</description>
+    <inlineHelpText>Select the team member who organized or hosted this meeting</inlineHelpText>
+    <label>Host</label>
+    <referenceTo>WTT_Team_Member__c</referenceTo>
+    <relationshipLabel>WTT Invoices</relationshipLabel>
+    <relationshipName>WTT_Invoices</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

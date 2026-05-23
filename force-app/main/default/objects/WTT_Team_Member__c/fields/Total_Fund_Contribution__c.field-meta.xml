@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Fund_Contribution__c</fullName>
+    <description>Roll-up summary of all individual costs from invoice attendee records, representing the total meeting cost contribution by this team member.</description>
+    <inlineHelpText>Automatically calculated total of all meeting costs attributed to this team member across all their meeting attendance.</inlineHelpText>
+    <label>Total Fund Contribution</label>
+    <summarizedField>WTT_Invoice_Attendee__c.Individual_Cost__c</summarizedField>
+    <summaryForeignKey>WTT_Invoice_Attendee__c.Team_Member__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>
